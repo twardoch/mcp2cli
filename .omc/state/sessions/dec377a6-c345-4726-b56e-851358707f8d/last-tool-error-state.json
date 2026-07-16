@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"cd /Users/adam/Developer/vcs3/github.twardoch/pub/split-python4gpt && rtk pip install -e \\\".[testing]\\\" -q 2>&1 | tail -5 && rtk pytest tests/ --tb=short -q 2>&1\"}",
+  "error": "Exit code 1\nPytest: 14 passed, 3 failed, 1 xfailed, 1 xpassed\n\nExpected-failure outcomes:\n  XFAIL tests/test_minifier.py::test_type_inference - Type inference merging is currently not working as expected for t...\n  XPASS tests/test_minifier.py::test_process_folder_types_and_minify - Type inference merging is currently not working ...\n\nFailures:\n1. [FAIL] test_cli_help\n     tests/test_cli.py:17: in test_cli_help\n     assert \"mdsplit4gpt\" in result.stdout or \"split_python4gpt\" in result.stdout\n   ...",
+  "timestamp": "2026-06-29T10:53:10.237Z",
+  "retry_count": 1
+}
