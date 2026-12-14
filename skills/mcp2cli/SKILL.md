@@ -20,9 +20,9 @@ pip install mcp2cli
 ## Core Workflow
 
 1. **Connect** to a source (MCP server, OpenAPI spec, or GraphQL endpoint)
-2. **Discover** available commands with `--list` (or filter with `--search`)
-3. **Inspect** a specific command with `<command> --help`
-4. **Execute** the command with flags
+1. **Discover** available commands with `--list` (or filter with `--search`)
+1. **Inspect** a specific command with `<command> --help`
+1. **Execute** the command with flags
 
 ```bash
 # MCP over HTTP
@@ -257,20 +257,25 @@ mcp2cli --spec ./spec.json list-records --head 3 --pretty
 When the user asks to create a skill from an MCP server, OpenAPI spec, or GraphQL endpoint, follow this workflow:
 
 1. **Discover** all available commands:
+
    ```bash
    uvx mcp2cli --mcp https://target.example.com/sse --list
    ```
 
-2. **Inspect** each command to understand parameters:
+1. **Inspect** each command to understand parameters:
+
    ```bash
    uvx mcp2cli --mcp https://target.example.com/sse <command> --help
    ```
 
-3. **Test** key commands and probe for edge cases:
+1. **Test** key commands and probe for edge cases:
+
    ```bash
    uvx mcp2cli --mcp https://target.example.com/sse <command> --param value
    ```
+
    Specifically test for:
+
    - Large responses: use `--head 3` to preview — do any fields produce oversized output (e.g. geo_shape, embedded blobs)?
    - Date/time fields: what format does the API expect? (ISO 8601, Unix timestamps, custom syntax like `date'2022'`?)
    - Pagination: does the API return all results or require `--offset`/`--limit`?
@@ -278,7 +283,8 @@ When the user asks to create a skill from an MCP server, OpenAPI spec, or GraphQ
    - Binary vs text responses: do any endpoints return non-JSON (xlsx, parquet, images)?
    - Scope confusion: does the data contain more than expected (e.g. national data when you expect regional)?
 
-4. **Bake** the connection settings so the skill doesn't need to repeat flags:
+1. **Bake** the connection settings so the skill doesn't need to repeat flags:
+
    ```bash
    uvx mcp2cli bake create myapi \
      --mcp https://target.example.com/sse \
@@ -286,14 +292,16 @@ When the user asks to create a skill from an MCP server, OpenAPI spec, or GraphQ
      --exclude "delete-*" --methods GET,POST
    ```
 
-5. **Install** the wrapper into the skill's scripts directory:
+1. **Install** the wrapper into the skill's scripts directory:
+
    ```bash
    uvx mcp2cli bake install myapi --dir .claude/skills/myapi/scripts/
    ```
 
-6. **Create a SKILL.md** in `.claude/skills/myapi/` that teaches another AI agent how to use this API. The SKILL.md must go beyond `--help` output — focus on knowledge that can only be learned through testing and reading documentation.
+1. **Create a SKILL.md** in `.claude/skills/myapi/` that teaches another AI agent how to use this API. The SKILL.md must go beyond `--help` output — focus on knowledge that can only be learned through testing and reading documentation.
 
    **Frontmatter:**
+
    ```yaml
    ---
    name: myapi
@@ -303,6 +311,7 @@ When the user asks to create a skill from an MCP server, OpenAPI spec, or GraphQ
    ```
 
    **Core Workflow** (discovery + execution):
+
    ```bash
    # List available commands
    ${CLAUDE_SKILL_DIR}/scripts/myapi --list
@@ -313,12 +322,14 @@ When the user asks to create a skill from an MCP server, OpenAPI spec, or GraphQ
    ```
 
    **Before Querying** checklist — include a decision framework:
+
    - What dataset/resource am I targeting?
    - Do I need pagination (`--offset`, `--limit`)?
    - Are there fields that produce large output I should exclude or truncate (`--head`)?
    - What date/filter format does this endpoint expect?
 
    **Anti-Patterns & Gotchas** — document every surprise found during testing:
+
    - Date syntax quirks (e.g. `date'2022'` vs `"2022"`)
    - Fields that produce oversized output (e.g. geo_shape → use `--head` to limit)
    - Parameter name inconsistencies across endpoints
@@ -326,6 +337,7 @@ When the user asks to create a skill from an MCP server, OpenAPI spec, or GraphQ
    - Binary export corruption risks (e.g. don't pipe binary formats through text encoding)
 
    **Output Processing** — use `--pretty` for readable JSON, `--head` to limit results, or pipe to `jq` for filtering:
+
    ```bash
    # Pretty-print results
    ${CLAUDE_SKILL_DIR}/scripts/myapi list-records --pretty
@@ -336,6 +348,7 @@ When the user asks to create a skill from an MCP server, OpenAPI spec, or GraphQ
    ```
 
    **Export Formats** (if the API supports multiple output types):
+
    - List supported formats (JSON, CSV, xlsx, parquet, etc.)
    - Note which are text-safe vs binary
    - For binary formats: `${CLAUDE_SKILL_DIR}/scripts/myapi export --format xlsx --raw > output.xlsx`

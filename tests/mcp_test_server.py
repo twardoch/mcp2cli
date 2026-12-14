@@ -109,7 +109,9 @@ async def read_resource(uri):
     if uri_str == "file:///test/doc.txt":
         return [ReadResourceContents(content="Hello from test document!", mime_type="text/plain")]
     if uri_str == "file:///test/data.bin":
-        return [ReadResourceContents(content=b"\x00\x01\x02\x03", mime_type="application/octet-stream")]
+        return [
+            ReadResourceContents(content=b"\x00\x01\x02\x03", mime_type="application/octet-stream")
+        ]
     raise ValueError(f"Resource not found: {uri_str}")
 
 
@@ -143,7 +145,10 @@ async def get_prompt(name: str, arguments: dict | None = None):
         return GetPromptResult(
             description=f"A {style} greeting",
             messages=[
-                PromptMessage(role="user", content=TextContent(type="text", text=f"Please greet {who} in a {style} way.")),
+                PromptMessage(
+                    role="user",
+                    content=TextContent(type="text", text=f"Please greet {who} in a {style} way."),
+                ),
             ],
         )
     if name == "summary":
@@ -151,7 +156,10 @@ async def get_prompt(name: str, arguments: dict | None = None):
         return GetPromptResult(
             description=f"Summary of {topic}",
             messages=[
-                PromptMessage(role="user", content=TextContent(type="text", text=f"Please summarize the topic: {topic}")),
+                PromptMessage(
+                    role="user",
+                    content=TextContent(type="text", text=f"Please summarize the topic: {topic}"),
+                ),
             ],
         )
     raise ValueError(f"Unknown prompt: {name}")
@@ -167,14 +175,26 @@ async def call_tool(name: str, arguments: dict):
     if name == "list_items":
         path = arguments.get("path", "/")
         recursive = arguments.get("recursive", False)
-        return [TextContent(type="text", text=f'{{"path": "{path}", "recursive": {str(recursive).lower()}, "items": ["file1.txt", "file2.txt"]}}')]
+        return [
+            TextContent(
+                type="text",
+                text=f'{{"path": "{path}", "recursive": {str(recursive).lower()}, "items": ["file1.txt", "file2.txt"]}}',
+            )
+        ]
     if name == "deploy":
         import json as _json
 
-        return [TextContent(type="text", text=_json.dumps({
-            "env": arguments.get("env", ""),
-            "refresh": arguments.get("refresh", False),
-        }))]
+        return [
+            TextContent(
+                type="text",
+                text=_json.dumps(
+                    {
+                        "env": arguments.get("env", ""),
+                        "refresh": arguments.get("refresh", False),
+                    }
+                ),
+            )
+        ]
     return [TextContent(type="text", text=f"Unknown tool: {name}")]
 
 

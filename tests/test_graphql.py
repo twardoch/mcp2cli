@@ -167,7 +167,10 @@ class TestBuildSelectionSet:
                     {"name": "name", "type": {"kind": "SCALAR", "name": "String", "ofType": None}},
                     {"name": "email", "type": {"kind": "SCALAR", "name": "String", "ofType": None}},
                     {"name": "status", "type": {"kind": "ENUM", "name": "Status", "ofType": None}},
-                    {"name": "address", "type": {"kind": "OBJECT", "name": "Address", "ofType": None}},
+                    {
+                        "name": "address",
+                        "type": {"kind": "OBJECT", "name": "Address", "ofType": None},
+                    },
                 ],
             },
             "Address": {
@@ -175,7 +178,10 @@ class TestBuildSelectionSet:
                 "name": "Address",
                 "fields": [
                     {"name": "city", "type": {"kind": "SCALAR", "name": "String", "ofType": None}},
-                    {"name": "country", "type": {"kind": "SCALAR", "name": "String", "ofType": None}},
+                    {
+                        "name": "country",
+                        "type": {"kind": "SCALAR", "name": "String", "ofType": None},
+                    },
                 ],
             },
             "Status": {
@@ -321,10 +327,19 @@ class TestGraphQLIntegration:
         assert data["name"] == "Alice"
 
     def test_mutation_create_user(self, graphql_server):
-        r = _run([
-            "--graphql", graphql_server,
-            "create-user", "--name", "Charlie", "--email", "charlie@example.com", "--age", "35",
-        ])
+        r = _run(
+            [
+                "--graphql",
+                graphql_server,
+                "create-user",
+                "--name",
+                "Charlie",
+                "--email",
+                "charlie@example.com",
+                "--age",
+                "35",
+            ]
+        )
         assert r.returncode == 0
         data = json.loads(r.stdout)
         assert data["name"] == "Charlie"
@@ -357,11 +372,15 @@ class TestGraphQLIntegration:
         assert "name" in data[0]
 
     def test_mutual_exclusion(self, graphql_server, petstore_server):
-        r = _run([
-            "--graphql", graphql_server,
-            "--spec", f"{petstore_server}/openapi.json",
-            "--list",
-        ])
+        r = _run(
+            [
+                "--graphql",
+                graphql_server,
+                "--spec",
+                f"{petstore_server}/openapi.json",
+                "--list",
+            ]
+        )
         assert r.returncode != 0
         assert "mutually exclusive" in r.stderr
 

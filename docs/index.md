@@ -49,12 +49,12 @@ mcp2cli --graphql https://api.example.com/graphql --list
 
 ## Concepts
 
-| Term | Meaning |
-|------|---------|
-| **source** | Where mcp2cli reads the API definition (`--mcp`, `--spec`, `--graphql`, `--mcp-stdio`) |
-| **command** | One callable operation — an MCP tool, an OpenAPI endpoint, or a GraphQL query/mutation |
-| **baked config** | A named, saved set of connection flags (`mcp2cli bake create`) |
-| **cache** | The locally-stored spec / tool list (`~/.cache/mcp2cli/`) |
+| Term             | Meaning                                                                                |
+| ---------------- | -------------------------------------------------------------------------------------- |
+| **source**       | Where mcp2cli reads the API definition (`--mcp`, `--spec`, `--graphql`, `--mcp-stdio`) |
+| **command**      | One callable operation — an MCP tool, an OpenAPI endpoint, or a GraphQL query/mutation |
+| **baked config** | A named, saved set of connection flags (`mcp2cli bake create`)                         |
+| **cache**        | The locally-stored spec / tool list (`~/.cache/mcp2cli/`)                              |
 
 ## Requirements
 

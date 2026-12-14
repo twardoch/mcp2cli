@@ -30,6 +30,7 @@ npx skills add knowsuchagency/mcp2cli --skill mcp2cli
 ```
 
 After installing, try prompts like:
+
 - `mcp2cli --mcp https://mcp.example.com/sse` — interact with an MCP server
 - `mcp2cli create a skill for https://api.example.com/openapi.json` — generate a skill from an API
 
@@ -192,6 +193,7 @@ mcp2cli bake install petstore --dir ./scripts/  # install wrapper to custom dire
 ```
 
 Filtering options:
+
 - `--include` — comma-separated glob patterns to whitelist tools (e.g. `"list-*,get-*"`)
 - `--exclude` — comma-separated glob patterns to blacklist tools (e.g. `"delete-*"`)
 - `--methods` — comma-separated HTTP methods to allow (e.g. `"GET,POST"`, OpenAPI only)
@@ -354,12 +356,12 @@ uv run pytest tests/ -v
 uv run pytest tests/test_token_savings.py -v -s
 ```
 
----
+______________________________________________________________________
 
 ## License
 
 [MIT](LICENSE)
 
----
+______________________________________________________________________
 
 <sub>mcp2cli builds on ideas from [CLIHub](https://kanyilmaz.me/2026/02/23/cli-vs-mcp.html) by Kagan Yilmaz (CLI-based tool access for token efficiency)</sub>

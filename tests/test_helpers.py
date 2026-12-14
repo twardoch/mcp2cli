@@ -66,7 +66,7 @@ class TestCoerceValue:
         assert coerce_value(True, {"type": "boolean"}) is True
 
     def test_array_json(self):
-        assert coerce_value('[1, 2, 3]', {"type": "array"}) == [1, 2, 3]
+        assert coerce_value("[1, 2, 3]", {"type": "array"}) == [1, 2, 3]
 
     def test_object_json(self):
         assert coerce_value('{"a": 1}', {"type": "object"}) == {"a": 1}
@@ -97,19 +97,20 @@ class TestCoerceValue:
         assert coerce_value(["a", "b"], {"type": "array"}) == ["a", "b"]
 
     def test_array_number_items(self):
-        assert coerce_value(
-            "1,2,3", {"type": "array", "items": {"type": "number"}}
-        ) == [1.0, 2.0, 3.0]
+        assert coerce_value("1,2,3", {"type": "array", "items": {"type": "number"}}) == [
+            1.0,
+            2.0,
+            3.0,
+        ]
 
     def test_array_integer_items(self):
-        assert coerce_value(
-            "1,2,3", {"type": "array", "items": {"type": "integer"}}
-        ) == [1, 2, 3]
+        assert coerce_value("1,2,3", {"type": "array", "items": {"type": "integer"}}) == [1, 2, 3]
 
     def test_array_boolean_items(self):
-        assert coerce_value(
-            "true,false", {"type": "array", "items": {"type": "boolean"}}
-        ) == [True, False]
+        assert coerce_value("true,false", {"type": "array", "items": {"type": "boolean"}}) == [
+            True,
+            False,
+        ]
 
     def test_non_array_unaffected(self):
         assert coerce_value("hello", {"type": "string"}) == "hello"
@@ -120,7 +121,7 @@ class TestCoerceValue:
 
     def test_schemaless_json_array(self):
         """JSON array string is parsed when schema has no type."""
-        assert coerce_value('[1, 2, 3]', {}) == [1, 2, 3]
+        assert coerce_value("[1, 2, 3]", {}) == [1, 2, 3]
 
     def test_schemaless_plain_string(self):
         """Plain string stays a string when schema has no type."""
@@ -171,6 +172,7 @@ class TestOutputResult:
 
     def test_toon_flag_with_cli(self, capsys, monkeypatch):
         """--toon encodes output as TOON when the CLI is available."""
+
         def fake_toon_encode(json_str):
             data = json.loads(json_str)
             # Simulate TOON output for a simple uniform array
@@ -201,6 +203,7 @@ class TestOutputResult:
         out = json.loads(capsys.readouterr().out)
         assert out == {"a": 1, "b": 2}
 
+
 class TestApplyHead:
     def test_list_truncation(self):
         assert _apply_head([1, 2, 3, 4, 5], 3) == [1, 2, 3]
@@ -220,10 +223,12 @@ class TestToonEncode:
     def test_find_toon_cli_npx(self, monkeypatch):
         """Falls back to npx when toon binary isn't in PATH."""
         original_which = shutil.which
+
         def mock_which(cmd):
             if cmd == "toon":
                 return None
             return original_which(cmd)
+
         monkeypatch.setattr(shutil, "which", mock_which)
         result = _find_toon_cli()
         # Either npx is available or None
@@ -237,11 +242,14 @@ class TestToonEncode:
         cli = _find_toon_cli()
         if cli is None:
             import pytest
+
             pytest.skip("TOON CLI not available")
-        data = json.dumps([
-            {"name": "Alice", "age": 30},
-            {"name": "Bob", "age": 25},
-        ])
+        data = json.dumps(
+            [
+                {"name": "Alice", "age": 30},
+                {"name": "Bob", "age": 25},
+            ]
+        )
         result = _toon_encode(data)
         assert result is not None
         assert "Alice" in result
@@ -254,6 +262,7 @@ class TestToonEncode:
         cli = _find_toon_cli()
         if cli is None:
             import pytest
+
             pytest.skip("TOON CLI not available")
         data = json.dumps({"status": "ok", "count": 42})
         result = _toon_encode(data)
@@ -449,23 +458,17 @@ class TestSplitAtSubcommand:
         assert t == ["my-tool", "--env", "prod"]
 
     def test_no_subcommand(self):
-        g, t = _split_at_subcommand(
-            ["--mcp", "http://server", "--pretty"], self._pre()
-        )
+        g, t = _split_at_subcommand(["--mcp", "http://server", "--pretty"], self._pre())
         assert g == ["--mcp", "http://server", "--pretty"]
         assert t == []
 
     def test_boolean_flag_before_subcommand(self):
-        g, t = _split_at_subcommand(
-            ["--pretty", "--mcp", "http://server", "tool"], self._pre()
-        )
+        g, t = _split_at_subcommand(["--pretty", "--mcp", "http://server", "tool"], self._pre())
         assert g == ["--pretty", "--mcp", "http://server"]
         assert t == ["tool"]
 
     def test_append_option_repeated(self):
-        g, t = _split_at_subcommand(
-            ["--env", "FOO=BAR", "--env", "BAZ=QUX", "tool"], self._pre()
-        )
+        g, t = _split_at_subcommand(["--env", "FOO=BAR", "--env", "BAZ=QUX", "tool"], self._pre())
         assert g == ["--env", "FOO=BAR", "--env", "BAZ=QUX"]
         assert t == ["tool"]
 
@@ -508,9 +511,7 @@ class TestSplitAtSubcommand:
         """--head's numeric value should not be mistaken for a subcommand."""
         pre = self._pre()
         pre.add_argument("--head", type=int, default=None)
-        g, t = _split_at_subcommand(
-            ["--mcp", "http://s", "--head", "5", "my-tool"], pre
-        )
+        g, t = _split_at_subcommand(["--mcp", "http://s", "--head", "5", "my-tool"], pre)
         assert g == ["--mcp", "http://s", "--head", "5"]
         assert t == ["my-tool"]
 

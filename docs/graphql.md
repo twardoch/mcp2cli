@@ -33,10 +33,10 @@ mcp2cli --graphql https://api.example.com/graphql create-user \
 
 Queries and mutations become kebab-case CLI commands:
 
-| GraphQL field | CLI command |
-|---|---|
-| `listUsers` | `list-users` |
-| `createUser` | `create-user` |
+| GraphQL field    | CLI command         |
+| ---------------- | ------------------- |
+| `listUsers`      | `list-users`        |
+| `createUser`     | `create-user`       |
 | `deleteUserById` | `delete-user-by-id` |
 
 When a field name exists in both the query type and the mutation type, mcp2cli prefixes it with
@@ -72,15 +72,15 @@ mcp2cli --graphql https://api.example.com/graphql user --id 1 \
 
 GraphQL arguments map directly to CLI flags. Types are converted as follows:
 
-| GraphQL type | CLI type |
-|---|---|
-| `String`, `ID` | `str` |
-| `Int` | `int` |
-| `Float` | `float` |
-| `Boolean` | flag (no value needed) |
-| `[T]` (list) | `str` accepting JSON array or comma-separated values |
-| Input object | `str` accepting a JSON object |
-| Enum | `str` with `--choices` |
+| GraphQL type   | CLI type                                             |
+| -------------- | ---------------------------------------------------- |
+| `String`, `ID` | `str`                                                |
+| `Int`          | `int`                                                |
+| `Float`        | `float`                                              |
+| `Boolean`      | flag (no value needed)                               |
+| `[T]` (list)   | `str` accepting JSON array or comma-separated values |
+| Input object   | `str` accepting a JSON object                        |
+| Enum           | `str` with `--choices`                               |
 
 Required arguments (non-null in the schema) become required CLI flags.
 

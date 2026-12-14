@@ -65,17 +65,13 @@ class TestFilterCommands:
 
     def test_combined_filters(self):
         # methods=GET,POST + exclude delete-* => list-pets, create-pet, echo
-        result = filter_commands(
-            self._cmds(), methods=["GET", "POST"], exclude=["create-*"]
-        )
+        result = filter_commands(self._cmds(), methods=["GET", "POST"], exclude=["create-*"])
         names = [c.name for c in result]
         assert names == ["list-pets", "echo"]
 
     def test_include_and_exclude(self):
         # include *-pet, exclude delete-*
-        result = filter_commands(
-            self._cmds(), include=["*-pet"], exclude=["delete-*"]
-        )
+        result = filter_commands(self._cmds(), include=["*-pet"], exclude=["delete-*"])
         names = [c.name for c in result]
         assert "create-pet" in names
         assert "update-pet" in names
@@ -261,9 +257,13 @@ class TestBakeCreateAndUse:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         r = _run(
-            "bake", "create", "test-echo",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "test-echo",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         assert r.returncode == 0
         assert "created" in r.stdout
@@ -277,14 +277,22 @@ class TestBakeCreateAndUse:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         _run(
-            "bake", "create", "dup",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "dup",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         r = _run(
-            "bake", "create", "dup",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "dup",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         assert r.returncode != 0
         assert "already exists" in r.stderr
@@ -293,14 +301,23 @@ class TestBakeCreateAndUse:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         _run(
-            "bake", "create", "dup",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "dup",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         r = _run(
-            "bake", "create", "dup", "--force",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "dup",
+            "--force",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         assert r.returncode == 0
 
@@ -308,10 +325,15 @@ class TestBakeCreateAndUse:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         _run(
-            "bake", "create", "showme",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            "--exclude", "deploy",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "showme",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            "--exclude",
+            "deploy",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         r = _run("bake", "show", "showme", config_dir=cfg_dir, cache_dir=cache_dir)
         assert r.returncode == 0
@@ -323,9 +345,13 @@ class TestBakeCreateAndUse:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         _run(
-            "bake", "create", "removeme",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "removeme",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         r = _run("bake", "remove", "removeme", config_dir=cfg_dir, cache_dir=cache_dir)
         assert r.returncode == 0
@@ -338,13 +364,22 @@ class TestBakeCreateAndUse:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         _run(
-            "bake", "create", "upd",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "upd",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         r = _run(
-            "bake", "update", "upd", "--cache-ttl", "9999",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "update",
+            "upd",
+            "--cache-ttl",
+            "9999",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         assert r.returncode == 0
 
@@ -356,9 +391,13 @@ class TestBakeCreateAndUse:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         _run(
-            "bake", "create", "mytools",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "mytools",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         r = _run("@mytools", "--list", config_dir=cfg_dir, cache_dir=cache_dir)
         assert r.returncode == 0
@@ -369,13 +408,21 @@ class TestBakeCreateAndUse:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         _run(
-            "bake", "create", "mytools",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "mytools",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         r = _run(
-            "@mytools", "echo", "--message", "hello",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "@mytools",
+            "echo",
+            "--message",
+            "hello",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         assert r.returncode == 0
         assert "hello" in r.stdout
@@ -384,10 +431,15 @@ class TestBakeCreateAndUse:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         _run(
-            "bake", "create", "filtered",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            "--include", "echo",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "filtered",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            "--include",
+            "echo",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         r = _run("@filtered", "--list", config_dir=cfg_dir, cache_dir=cache_dir)
         assert r.returncode == 0
@@ -398,10 +450,15 @@ class TestBakeCreateAndUse:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         _run(
-            "bake", "create", "no-deploy",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            "--exclude", "deploy",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "no-deploy",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            "--exclude",
+            "deploy",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         r = _run("@no-deploy", "--list", config_dir=cfg_dir, cache_dir=cache_dir)
         assert r.returncode == 0
@@ -419,9 +476,13 @@ class TestBakeCreateAndUse:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         r = _run(
-            "bake", "create", "Bad-Name",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "Bad-Name",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         assert r.returncode != 0
         assert "invalid name" in r.stderr
@@ -430,8 +491,11 @@ class TestBakeCreateAndUse:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         r = _run(
-            "bake", "create", "nosrc",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "nosrc",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         assert r.returncode != 0
 
@@ -441,10 +505,15 @@ class TestBakeOpenAPI:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         r = _run(
-            "bake", "create", "pets",
-            "--spec", f"{petstore_server}/openapi.json",
-            "--methods", "GET",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "pets",
+            "--spec",
+            f"{petstore_server}/openapi.json",
+            "--methods",
+            "GET",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         assert r.returncode == 0
 
@@ -463,13 +532,20 @@ class TestBakeInstall:
         cfg_dir = tmp_path / "config"
         cache_dir = tmp_path / "cache"
         _run(
-            "bake", "create", "inst-test",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "inst-test",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         r = _run(
-            "bake", "install", "inst-test",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "install",
+            "inst-test",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         assert r.returncode == 0
         assert "Installed wrapper" in r.stdout
@@ -487,13 +563,22 @@ class TestBakeInstall:
         cache_dir = tmp_path / "cache"
         custom_dir = tmp_path / "custom_bin"
         _run(
-            "bake", "create", "dir-test",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "dir-test",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         r = _run(
-            "bake", "install", "dir-test", "--dir", str(custom_dir),
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "install",
+            "dir-test",
+            "--dir",
+            str(custom_dir),
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         assert r.returncode == 0
         assert "Installed wrapper" in r.stdout
@@ -508,13 +593,22 @@ class TestBakeInstall:
         cache_dir = tmp_path / "cache"
         custom_dir = tmp_path / "scripts"
         _run(
-            "bake", "create", "warn-test",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "create",
+            "warn-test",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         r = _run(
-            "bake", "install", "warn-test", "--dir", str(custom_dir),
-            config_dir=cfg_dir, cache_dir=cache_dir,
+            "bake",
+            "install",
+            "warn-test",
+            "--dir",
+            str(custom_dir),
+            config_dir=cfg_dir,
+            cache_dir=cache_dir,
         )
         assert r.returncode == 0
         assert "may not be in your PATH" not in r.stdout

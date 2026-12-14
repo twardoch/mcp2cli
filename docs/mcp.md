@@ -8,6 +8,7 @@ of *tools* (named functions with typed parameters), and clients — AI agents or
 by name.
 
 Each tool has:
+
 - a **name** (e.g. `search_files`)
 - a **description** the AI reads to decide when to use it
 - an **input schema** (JSON Schema) listing the parameters it accepts

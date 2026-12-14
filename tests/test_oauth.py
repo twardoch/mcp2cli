@@ -58,7 +58,9 @@ class TestFileTokenStorage:
             # Store tokens
             from mcp.shared.auth import OAuthToken
 
-            token = OAuthToken(access_token="test-access", token_type="Bearer", refresh_token="test-refresh")
+            token = OAuthToken(
+                access_token="test-access", token_type="Bearer", refresh_token="test-refresh"
+            )
             await storage.set_tokens(token)
 
             # Retrieve tokens
@@ -123,8 +125,10 @@ class TestFileTokenStorage:
         async def _test():
             before = time.time()
             token = OAuthToken(
-                access_token="a", token_type="Bearer",
-                refresh_token="r", expires_in=3600,
+                access_token="a",
+                token_type="Bearer",
+                refresh_token="r",
+                expires_in=3600,
             )
             await storage.set_tokens(token)
             after = time.time()
@@ -145,9 +149,7 @@ class TestFileTokenStorage:
         from mcp.shared.auth import OAuthToken
 
         async def _test():
-            await storage.set_tokens(
-                OAuthToken(access_token="a", token_type="Bearer")
-            )
+            await storage.set_tokens(OAuthToken(access_token="a", token_type="Bearer"))
             assert storage.get_expires_at() is None
             assert not storage._tokens_meta_path.exists()
 
@@ -202,9 +204,7 @@ class TestRobustOAuthClientProvider:
                 )
             )
             # Rewrite the sidecar so expires_at is firmly in the past.
-            storage._tokens_meta_path.write_text(
-                json.dumps({"expires_at": time.time() - 60})
-            )
+            storage._tokens_meta_path.write_text(json.dumps({"expires_at": time.time() - 60}))
 
         anyio.run(_setup)
 
@@ -239,8 +239,10 @@ class TestRobustOAuthClientProvider:
         # Write tokens.json directly (no sidecar) — simulates old cache.
         storage._tokens_path.write_text(
             OAuthToken(
-                access_token="a", token_type="Bearer",
-                refresh_token="r", expires_in=3600,
+                access_token="a",
+                token_type="Bearer",
+                refresh_token="r",
+                expires_in=3600,
             ).model_dump_json()
         )
 
@@ -284,6 +286,7 @@ class TestRobustOAuthClientProvider:
         # Build a synthetic failed refresh response
         class _FakeResponse:
             status_code = 400
+
             async def aread(self):
                 return b'{"error":"invalid_grant"}'
 
@@ -404,12 +407,15 @@ class TestBuildOAuthProvider:
         storage = mcp2cli.FileTokenStorage("https://example.com/mcp")
         assert storage._client_path.exists()
         import json
+
         data = json.loads(storage._client_path.read_text())
         assert data["client_id"] == "pre-configured-id"
         assert data.get("client_secret") is None
         assert data.get("token_endpoint_auth_method") == "none"
 
-    def test_flow_authorization_code_with_secret_returns_auth_code_provider(self, tmp_path, monkeypatch):
+    def test_flow_authorization_code_with_secret_returns_auth_code_provider(
+        self, tmp_path, monkeypatch
+    ):
         """flow='authorization_code' with both client_id and client_secret
         must return OAuthClientProvider (not ClientCredentialsOAuthProvider)."""
         monkeypatch.setattr(mcp2cli, "OAUTH_DIR", tmp_path / "oauth")
@@ -489,7 +495,9 @@ class TestOAuthCLIValidation:
         assert "--oauth-client-secret" not in r.stderr
 
     def test_client_secret_without_id_errors(self):
-        r = self._run("--mcp", "https://example.com/mcp", "--oauth-client-secret", "secret", "--list")
+        r = self._run(
+            "--mcp", "https://example.com/mcp", "--oauth-client-secret", "secret", "--list"
+        )
         assert r.returncode != 0
         assert "--oauth-client-id" in r.stderr
 
@@ -528,10 +536,15 @@ class TestOAuthCLIValidation:
         """--oauth-client-id env:VAR should resolve from environment."""
         env = {**os.environ, "MCP2CLI_TEST_ID": "resolved-id"}
         cmd = [
-            sys.executable, "-m", "mcp2cli",
-            "--mcp", "https://example.com/mcp",
-            "--oauth-client-id", "env:MCP2CLI_TEST_ID",
-            "--oauth-client-secret", "literal-secret",
+            sys.executable,
+            "-m",
+            "mcp2cli",
+            "--mcp",
+            "https://example.com/mcp",
+            "--oauth-client-id",
+            "env:MCP2CLI_TEST_ID",
+            "--oauth-client-secret",
+            "literal-secret",
             "--list",
         ]
         # Will fail to connect but should not error on secret resolution
@@ -541,9 +554,12 @@ class TestOAuthCLIValidation:
 
     def test_env_secret_missing_var_errors(self):
         r = self._run(
-            "--mcp", "https://example.com/mcp",
-            "--oauth-client-id", "env:NONEXISTENT_VAR_99999",
-            "--oauth-client-secret", "secret",
+            "--mcp",
+            "https://example.com/mcp",
+            "--oauth-client-id",
+            "env:NONEXISTENT_VAR_99999",
+            "--oauth-client-secret",
+            "secret",
             "--list",
         )
         assert r.returncode != 0

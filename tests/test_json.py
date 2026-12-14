@@ -156,9 +156,13 @@ class TestCommandSerialization:
 class TestOpenAPIJson:
     def _run(self, petstore_server, *args):
         cmd = [
-            sys.executable, "-m", "mcp2cli",
-            "--spec", f"{petstore_server}/openapi.json",
-            "--base-url", f"{petstore_server}/api/v1",
+            sys.executable,
+            "-m",
+            "mcp2cli",
+            "--spec",
+            f"{petstore_server}/openapi.json",
+            "--base-url",
+            f"{petstore_server}/api/v1",
             *args,
         ]
         return subprocess.run(cmd, capture_output=True, text=True, timeout=15)
@@ -198,8 +202,11 @@ class TestOpenAPIJson:
 class TestMCPStdioJson:
     def _run(self, *args):
         cmd = [
-            sys.executable, "-m", "mcp2cli",
-            "--mcp-stdio", f"{sys.executable} {MCP_SERVER}",
+            sys.executable,
+            "-m",
+            "mcp2cli",
+            "--mcp-stdio",
+            f"{sys.executable} {MCP_SERVER}",
             *args,
         ]
         return subprocess.run(cmd, capture_output=True, text=True, timeout=30)

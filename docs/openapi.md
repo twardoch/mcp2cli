@@ -30,10 +30,10 @@ mcp2cli --spec https://petstore3.swagger.io/api/v3/openapi.json \
 
 mcp2cli derives a CLI name from the OpenAPI `operationId`:
 
-| operationId | CLI command |
-|---|---|
-| `listPets` | `list-pets` |
-| `createUser` | `create-user` |
+| operationId  | CLI command     |
+| ------------ | --------------- |
+| `listPets`   | `list-pets`     |
+| `createUser` | `create-user`   |
 | `getPetById` | `get-pet-by-id` |
 
 When there is no `operationId`, the name is generated from the HTTP method and path
@@ -43,12 +43,12 @@ When there is no `operationId`, the name is generated from the HTTP method and p
 
 All parameter locations are supported:
 
-| OpenAPI location | Behaviour |
-|---|---|
-| `path` | Substituted into the URL template |
-| `query` | Appended to the query string |
-| `header` | Sent as an HTTP header |
-| `body` (JSON) | Sent as `application/json` |
+| OpenAPI location   | Behaviour                                                           |
+| ------------------ | ------------------------------------------------------------------- |
+| `path`             | Substituted into the URL template                                   |
+| `query`            | Appended to the query string                                        |
+| `header`           | Sent as an HTTP header                                              |
+| `body` (JSON)      | Sent as `application/json`                                          |
 | `body` (multipart) | Sent as `multipart/form-data`; binary fields take a local file path |
 
 ## Sending a JSON body

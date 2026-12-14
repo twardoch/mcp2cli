@@ -1,5 +1,5 @@
-
 """Minimal MCP HTTP server for testing."""
+
 import asyncio
 import base64
 import socket
@@ -115,7 +115,10 @@ async def get_prompt(name: str, arguments: dict | None = None):
         return GetPromptResult(
             description=f"A {style} greeting",
             messages=[
-                PromptMessage(role="user", content=TextContent(type="text", text=f"Please greet {who} in a {style} way.")),
+                PromptMessage(
+                    role="user",
+                    content=TextContent(type="text", text=f"Please greet {who} in a {style} way."),
+                ),
             ],
         )
     raise ValueError(f"Unknown prompt: {name}")

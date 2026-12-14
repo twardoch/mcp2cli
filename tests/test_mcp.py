@@ -159,9 +159,7 @@ class TestMCPStdio:
 
         # Cached tools file should exist
         cache_files = (
-            list((tmp_path / "cache").glob("*_tools.json"))
-            if (tmp_path / "cache").exists()
-            else []
+            list((tmp_path / "cache").glob("*_tools.json")) if (tmp_path / "cache").exists() else []
         )
         # Cache may or may not exist depending on subprocess isolation
         # Just verify both runs succeed
@@ -325,9 +323,7 @@ class TestMCPHTTP:
         assert "greeting" in names
 
     def test_get_prompt_http(self, mcp_http_server):
-        r = self._run(
-            mcp_http_server, "--get-prompt", "greeting", "--prompt-arg", "name=Bob"
-        )
+        r = self._run(mcp_http_server, "--get-prompt", "greeting", "--prompt-arg", "name=Bob")
         assert r.returncode == 0
         data = json.loads(r.stdout)
         assert "Bob" in data["messages"][0]["content"]

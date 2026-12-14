@@ -200,9 +200,7 @@ class TestListMcpCommandsCompact:
         record_usage("src1", "b")
         record_usage("src1", "a")
         cmds = _make_commands(["a", "b", "c"])
-        list_mcp_commands(
-            cmds, compact=True, source_hash="src1", sort_mode="usage", top=2
-        )
+        list_mcp_commands(cmds, compact=True, source_hash="src1", sort_mode="usage", top=2)
         out = capsys.readouterr().out.strip()
         assert out == "c b"
 

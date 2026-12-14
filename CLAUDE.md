@@ -40,9 +40,10 @@ There is no separate lint step configured in CI; CI only builds and publishes.
 `main()` → checks `argv[1]` for the `bake` subcommand or an `@name` baked-tool reference (handled before argparse), otherwise → `_main_impl()`.
 
 `_main_impl()` is the dispatcher:
+
 1. `_build_main_parser()` builds the global pre-parser.
-2. `_split_at_subcommand()` splits argv at the subcommand boundary so tool params that collide with global flags (e.g. a tool's own `--env`/`--refresh`) aren't swallowed by the pre-parser. **This split is load-bearing — see GH #15. Don't "simplify" it into a single parse_args.**
-3. Validates source modes (`--spec` / `--mcp` / `--mcp-stdio` / `--graphql` are mutually exclusive), sets up OAuth, then routes to one of: `handle_graphql`, `handle_mcp`, or `_handle_openapi_mode`.
+1. `_split_at_subcommand()` splits argv at the subcommand boundary so tool params that collide with global flags (e.g. a tool's own `--env`/`--refresh`) aren't swallowed by the pre-parser. **This split is load-bearing — see GH #15. Don't "simplify" it into a single parse_args.**
+1. Validates source modes (`--spec` / `--mcp` / `--mcp-stdio` / `--graphql` are mutually exclusive), sets up OAuth, then routes to one of: `handle_graphql`, `handle_mcp`, or `_handle_openapi_mode`.
 
 ### The three source backends
 

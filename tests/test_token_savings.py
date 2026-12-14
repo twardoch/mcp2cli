@@ -33,6 +33,7 @@ def _count_tokens(text: str) -> int:
 # Realistic tool schemas — what the LLM API actually injects
 # ---------------------------------------------------------------------------
 
+
 def _build_native_tool_definitions(tools: list[dict]) -> list[dict]:
     """Build the tool definitions that an LLM API injects into the system prompt.
 
@@ -70,26 +71,24 @@ def _openapi_to_native_tools(spec: dict) -> list[dict]:
                     required.append(p["name"])
 
             body = op.get("requestBody", {})
-            body_schema = (
-                body.get("content", {})
-                .get("application/json", {})
-                .get("schema", {})
-            )
+            body_schema = body.get("content", {}).get("application/json", {}).get("schema", {})
             if body_schema:
                 for prop_name, prop_schema in body_schema.get("properties", {}).items():
                     properties[prop_name] = prop_schema
                     if prop_name in body_schema.get("required", []):
                         required.append(prop_name)
 
-            tools.append({
-                "name": op.get("operationId", f"{method}_{path}"),
-                "description": op.get("summary", ""),
-                "input_schema": {
-                    "type": "object",
-                    "properties": properties,
-                    **({"required": required} if required else {}),
-                },
-            })
+            tools.append(
+                {
+                    "name": op.get("operationId", f"{method}_{path}"),
+                    "description": op.get("summary", ""),
+                    "input_schema": {
+                        "type": "object",
+                        "properties": properties,
+                        **({"required": required} if required else {}),
+                    },
+                }
+            )
     return tools
 
 
@@ -145,9 +144,9 @@ MCP_TOOLS = [
 
 # The one-line system prompt mcp2cli needs
 MCP2CLI_SYSTEM_PROMPT = (
-    'Use `mcp2cli --spec <url> <command> [--flags]` to interact with the API. '
-    'Run `mcp2cli --spec <url> --list` to see available commands, '
-    'or `mcp2cli --spec <url> <command> --help` for details on a specific command.'
+    "Use `mcp2cli --spec <url> <command> [--flags]` to interact with the API. "
+    "Run `mcp2cli --spec <url> --list` to see available commands, "
+    "or `mcp2cli --spec <url> <command> --help` for details on a specific command."
 )
 
 # Average --help output per tool, measured from realistic tool definitions.
@@ -235,7 +234,9 @@ class TestOpenAPITokenSavings:
         print(f"mcp2cli total:          {result['mcp2cli_total']:,} tokens")
         print(f"Tokens saved:           {result['tokens_saved']:,} ({result['reduction_pct']}%)")
 
-        assert result["reduction_pct"] > 60, f"Expected >60% reduction, got {result['reduction_pct']}%"
+        assert result["reduction_pct"] > 60, (
+            f"Expected >60% reduction, got {result['reduction_pct']}%"
+        )
 
     def test_scaled_api_savings(self):
         """Project savings for realistic API sizes: 20, 50, 200 endpoints.
@@ -271,7 +272,9 @@ class TestOpenAPITokenSavings:
                 tool_call_output_tokens=30,
             )
 
-            print(f"--- {s['name']} ({s['endpoints']} endpoints) over {result['turns']} turns, {s['calls']} calls, {s['unique']} unique ---")
+            print(
+                f"--- {s['name']} ({s['endpoints']} endpoints) over {result['turns']} turns, {s['calls']} calls, {s['unique']} unique ---"
+            )
             print(f"  Native: {result['native_total']:>8,} tokens")
             print(f"  mcp2cli: {result['mcp2cli_total']:>7,} tokens")
             print(f"  Saved: {result['tokens_saved']:>9,} tokens ({result['reduction_pct']}%)")
@@ -320,7 +323,9 @@ class TestOpenAPITokenSavings:
                 label = " ← --help + tool call"
 
             savings = native_cumulative - mcp2cli_cumulative
-            print(f"{turn:<6} {native_cumulative:<12,} {mcp2cli_cumulative:<12,} {savings:<12,}{label}")
+            print(
+                f"{turn:<6} {native_cumulative:<12,} {mcp2cli_cumulative:<12,} {savings:<12,}{label}"
+            )
 
         pct = round((1 - mcp2cli_cumulative / native_cumulative) * 100, 1)
         print(f"\nTotal savings: {native_cumulative - mcp2cli_cumulative:,} tokens ({pct}%)")
@@ -333,9 +338,19 @@ class TestOpenAPITokenSavings:
         spec_file.write_text(json.dumps(PETSTORE_SPEC))
         try:
             r = subprocess.run(
-                [sys.executable, "-m", "mcp2cli", "--spec", str(spec_file),
-                 "--base-url", "http://unused", "--list"],
-                capture_output=True, text=True, timeout=15,
+                [
+                    sys.executable,
+                    "-m",
+                    "mcp2cli",
+                    "--spec",
+                    str(spec_file),
+                    "--base-url",
+                    "http://unused",
+                    "--list",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=15,
             )
             assert r.returncode == 0
             list_output = r.stdout.strip()
@@ -362,9 +377,20 @@ class TestOpenAPITokenSavings:
         spec_file.write_text(json.dumps(PETSTORE_SPEC))
         try:
             r = subprocess.run(
-                [sys.executable, "-m", "mcp2cli", "--spec", str(spec_file),
-                 "--base-url", "http://unused", "create-pet", "--help"],
-                capture_output=True, text=True, timeout=15,
+                [
+                    sys.executable,
+                    "-m",
+                    "mcp2cli",
+                    "--spec",
+                    str(spec_file),
+                    "--base-url",
+                    "http://unused",
+                    "create-pet",
+                    "--help",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=15,
             )
             assert r.returncode == 0
             help_output = r.stdout.strip()
@@ -388,9 +414,7 @@ class TestOpenAPITokenSavings:
         prompt_tokens = _count_tokens(MCP2CLI_SYSTEM_PROMPT)
 
         # System prompt should be compact
-        assert 40 <= prompt_tokens <= 80, (
-            f"System prompt is {prompt_tokens} tokens, expected 40-80"
-        )
+        assert 40 <= prompt_tokens <= 80, f"System prompt is {prompt_tokens} tokens, expected 40-80"
 
         # Per-endpoint cost should be meaningful
         native_tools = _openapi_to_native_tools(PETSTORE_SPEC)
@@ -444,7 +468,9 @@ class TestMCPTokenSavings:
         print(f"mcp2cli total:          {result['mcp2cli_total']:,} tokens")
         print(f"Tokens saved:           {result['tokens_saved']:,} ({result['reduction_pct']}%)")
 
-        assert result["reduction_pct"] > 30, f"Expected >30% reduction, got {result['reduction_pct']}%"
+        assert result["reduction_pct"] > 30, (
+            f"Expected >30% reduction, got {result['reduction_pct']}%"
+        )
 
     def test_realistic_mcp_server_savings(self):
         """Measure savings for a realistic 30-tool MCP server.
@@ -470,7 +496,9 @@ class TestMCPTokenSavings:
             tool_call_output_tokens=30,
         )
 
-        print(f"\n--- Realistic MCP server ({len(REALISTIC_MCP_TOOLS)} tools) over {result['turns']} turns ---")
+        print(
+            f"\n--- Realistic MCP server ({len(REALISTIC_MCP_TOOLS)} tools) over {result['turns']} turns ---"
+        )
         print(f"Per-tool token cost:    {per_tool:.0f} tokens")
         print(f"Native tool injection:  {native_tokens:,} tokens/turn")
         print(f"mcp2cli system prompt:  {prompt_tokens} tokens/turn")
@@ -480,7 +508,9 @@ class TestMCPTokenSavings:
         print(f"mcp2cli total:          {result['mcp2cli_total']:,} tokens")
         print(f"Tokens saved:           {result['tokens_saved']:,} ({result['reduction_pct']}%)")
 
-        assert result["reduction_pct"] > 90, f"Expected >90% reduction, got {result['reduction_pct']}%"
+        assert result["reduction_pct"] > 90, (
+            f"Expected >90% reduction, got {result['reduction_pct']}%"
+        )
 
     def test_per_tool_token_cost(self):
         """Measure the per-tool token cost for MCP tool schemas.
@@ -497,13 +527,21 @@ class TestMCPTokenSavings:
         openapi_per_endpoint = _count_tokens(json.dumps(openapi_tools)) / len(openapi_tools)
 
         print(f"\n--- Per-tool/endpoint token cost ---")
-        print(f"MCP per-tool:         {per_tool:.0f} tokens (avg over {len(REALISTIC_MCP_TOOLS)} tools)")
-        print(f"OpenAPI per-endpoint: {openapi_per_endpoint:.0f} tokens (avg over {len(openapi_tools)} endpoints)")
+        print(
+            f"MCP per-tool:         {per_tool:.0f} tokens (avg over {len(REALISTIC_MCP_TOOLS)} tools)"
+        )
+        print(
+            f"OpenAPI per-endpoint: {openapi_per_endpoint:.0f} tokens (avg over {len(openapi_tools)} endpoints)"
+        )
 
         # Show individual tool costs
         print(f"\nIndividual MCP tool costs:")
         for t in REALISTIC_MCP_TOOLS[:5]:
-            tool_def = {"name": t["name"], "description": t.get("description", ""), "input_schema": t.get("inputSchema", {})}
+            tool_def = {
+                "name": t["name"],
+                "description": t.get("description", ""),
+                "input_schema": t.get("inputSchema", {}),
+            }
             tokens = _count_tokens(json.dumps(tool_def))
             print(f"  {t['name']:<30} {tokens:>4} tokens")
         print(f"  ...")
@@ -540,7 +578,9 @@ class TestMCPTokenSavings:
         per_tool_costs = [tokens / n for n, tokens, _ in measurements]
         avg_per_tool = sum(per_tool_costs) / len(per_tool_costs)
         print(f"\nAverage --list cost per tool: {avg_per_tool:.1f} tokens")
-        print(f"Average native cost per tool: {measurements[-1][2] / measurements[-1][0]:.0f} tokens")
+        print(
+            f"Average native cost per tool: {measurements[-1][2] / measurements[-1][0]:.0f} tokens"
+        )
 
         # --list should always be much cheaper than native
         for n, list_tokens, native_tokens in measurements:
@@ -562,8 +602,20 @@ class TestMCPTokenSavings:
 
         scenarios = [
             {"name": "Task manager", "tools": 30, "turns": 15, "calls": 8, "unique": 5},
-            {"name": "Multi-server (3 servers)", "tools": 80, "turns": 20, "calls": 12, "unique": 8},
-            {"name": "Full platform (Fulcrum-scale)", "tools": 120, "turns": 25, "calls": 15, "unique": 10},
+            {
+                "name": "Multi-server (3 servers)",
+                "tools": 80,
+                "turns": 20,
+                "calls": 12,
+                "unique": 8,
+            },
+            {
+                "name": "Full platform (Fulcrum-scale)",
+                "tools": 120,
+                "turns": 25,
+                "calls": 15,
+                "unique": 10,
+            },
         ]
 
         print(f"\nMCP per-tool token cost: {per_tool:.0f} tokens (native)")
@@ -585,9 +637,13 @@ class TestMCPTokenSavings:
                 tool_call_output_tokens=30,
             )
 
-            print(f"--- {s['name']} ({s['tools']} tools) over {result['turns']} turns, {s['calls']} calls, {s['unique']} unique ---")
+            print(
+                f"--- {s['name']} ({s['tools']} tools) over {result['turns']} turns, {s['calls']} calls, {s['unique']} unique ---"
+            )
             print(f"  Native:  {result['native_total']:>8,} tokens")
-            print(f"  mcp2cli: {result['mcp2cli_total']:>7,} tokens  (list={list_tokens} + help={AVG_HELP_TOKENS_PER_TOOL * s['unique']} + prompt={prompt_tokens * s['turns']} + output={30 * s['calls']})")
+            print(
+                f"  mcp2cli: {result['mcp2cli_total']:>7,} tokens  (list={list_tokens} + help={AVG_HELP_TOKENS_PER_TOOL * s['unique']} + prompt={prompt_tokens * s['turns']} + output={30 * s['calls']})"
+            )
             print(f"  Saved:   {result['tokens_saved']:>9,} tokens ({result['reduction_pct']}%)")
 
             assert result["reduction_pct"] > 85, (
@@ -631,7 +687,9 @@ class TestMCPTokenSavings:
                 label = f" ← --help ({AVG_HELP_TOKENS_PER_TOOL}) + call ({call_output})"
 
             savings = native_cumulative - mcp2cli_cumulative
-            print(f"{turn:<6} {native_cumulative:<12,} {mcp2cli_cumulative:<12,} {savings:<12,}{label}")
+            print(
+                f"{turn:<6} {native_cumulative:<12,} {mcp2cli_cumulative:<12,} {savings:<12,}{label}"
+            )
 
         pct = round((1 - mcp2cli_cumulative / native_cumulative) * 100, 1)
         print(f"\nTotal savings: {native_cumulative - mcp2cli_cumulative:,} tokens ({pct}%)")
@@ -666,10 +724,16 @@ class TestMCPTokenSavings:
             tool_call_output_tokens=30,
         )
 
-        print(f"\n--- Multi-server ({' + '.join(str(s) for s in server_sizes)} = {total_tools} tools) over {result['turns']} turns ---")
+        print(
+            f"\n--- Multi-server ({' + '.join(str(s) for s in server_sizes)} = {total_tools} tools) over {result['turns']} turns ---"
+        )
         print(f"Native per turn:  {native_per_turn:,} tokens")
         print(f"Native total:     {result['native_total']:,} tokens")
-        print(f"mcp2cli total:    {result['mcp2cli_total']:,} tokens  (list={list_tokens} + help={AVG_HELP_TOKENS_PER_TOOL * 6} + prompt={prompt_tokens * 20} + output={30 * 10})")
+        print(
+            f"mcp2cli total:    {result['mcp2cli_total']:,} tokens  (list={list_tokens} + help={AVG_HELP_TOKENS_PER_TOOL * 6} + prompt={prompt_tokens * 20} + output={30 * 10})"
+        )
         print(f"Tokens saved:     {result['tokens_saved']:,} ({result['reduction_pct']}%)")
 
-        assert result["reduction_pct"] > 95, f"Expected >95% reduction, got {result['reduction_pct']}%"
+        assert result["reduction_pct"] > 95, (
+            f"Expected >95% reduction, got {result['reduction_pct']}%"
+        )

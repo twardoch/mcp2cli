@@ -285,11 +285,13 @@ def petstore_server():
     # Reset store
     global _NEXT_ID
     _PETS.clear()
-    _PETS.update({
-        1: {"id": 1, "name": "Fido", "tag": "dog", "status": "available", "age": 3},
-        2: {"id": 2, "name": "Whiskers", "tag": "cat", "status": "available", "age": 5},
-        3: {"id": 3, "name": "Goldie", "tag": "fish", "status": "sold", "age": 1},
-    })
+    _PETS.update(
+        {
+            1: {"id": 1, "name": "Fido", "tag": "dog", "status": "available", "age": 3},
+            2: {"id": 2, "name": "Whiskers", "tag": "cat", "status": "available", "age": 5},
+            3: {"id": 3, "name": "Goldie", "tag": "fish", "status": "sold", "age": 1},
+        }
+    )
     _NEXT_ID = 4
 
     server = HTTPServer(("127.0.0.1", 0), PetstoreHandler)
@@ -358,14 +360,32 @@ REALISTIC_MCP_TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "search": {"type": "string", "description": "Search text to filter tasks by title or description"},
-                "status": {"type": "string", "enum": ["TO_DO", "IN_PROGRESS", "IN_REVIEW", "DONE", "CANCELED"], "description": "Filter by task status"},
+                "search": {
+                    "type": "string",
+                    "description": "Search text to filter tasks by title or description",
+                },
+                "status": {
+                    "type": "string",
+                    "enum": ["TO_DO", "IN_PROGRESS", "IN_REVIEW", "DONE", "CANCELED"],
+                    "description": "Filter by task status",
+                },
                 "project_id": {"type": "integer", "description": "Filter by project ID"},
                 "tag": {"type": "string", "description": "Filter by tag name"},
                 "limit": {"type": "integer", "description": "Maximum number of tasks to return"},
-                "offset": {"type": "integer", "description": "Number of tasks to skip for pagination"},
-                "sort_by": {"type": "string", "enum": ["created", "updated", "title", "status", "due_date"], "description": "Field to sort results by"},
-                "sort_order": {"type": "string", "enum": ["asc", "desc"], "description": "Sort direction"},
+                "offset": {
+                    "type": "integer",
+                    "description": "Number of tasks to skip for pagination",
+                },
+                "sort_by": {
+                    "type": "string",
+                    "enum": ["created", "updated", "title", "status", "due_date"],
+                    "description": "Field to sort results by",
+                },
+                "sort_order": {
+                    "type": "string",
+                    "enum": ["asc", "desc"],
+                    "description": "Sort direction",
+                },
             },
         },
     },
@@ -377,20 +397,46 @@ REALISTIC_MCP_TOOLS = [
             "required": ["title"],
             "properties": {
                 "title": {"type": "string", "description": "Task title"},
-                "type": {"type": "string", "enum": ["worktree", "scratch"], "description": "Task type"},
-                "repo_path": {"type": "string", "description": "Path to git repository for worktree tasks"},
+                "type": {
+                    "type": "string",
+                    "enum": ["worktree", "scratch"],
+                    "description": "Task type",
+                },
+                "repo_path": {
+                    "type": "string",
+                    "description": "Path to git repository for worktree tasks",
+                },
                 "base_branch": {"type": "string", "description": "Base branch for worktree"},
                 "branch": {"type": "string", "description": "Branch name override"},
                 "prefix": {"type": "string", "description": "Branch name prefix"},
                 "description": {"type": "string", "description": "Task description in markdown"},
-                "status": {"type": "string", "enum": ["TO_DO", "IN_PROGRESS", "IN_REVIEW", "DONE", "CANCELED"], "description": "Initial task status"},
+                "status": {
+                    "type": "string",
+                    "enum": ["TO_DO", "IN_PROGRESS", "IN_REVIEW", "DONE", "CANCELED"],
+                    "description": "Initial task status",
+                },
                 "project_id": {"type": "integer", "description": "Project to assign task to"},
                 "repository_id": {"type": "integer", "description": "Repository to link task to"},
-                "tags": {"type": "array", "items": {"type": "string"}, "description": "Tags to apply to the task"},
+                "tags": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Tags to apply to the task",
+                },
                 "due_date": {"type": "string", "description": "Due date in ISO 8601 format"},
-                "time_estimate": {"type": "string", "description": "Time estimate (e.g. '2h', '30m')"},
-                "priority": {"type": "string", "enum": ["high", "medium", "low"], "description": "Task priority level"},
-                "recurrence_rule": {"type": "string", "enum": ["daily", "weekly", "biweekly", "monthly", "quarterly", "yearly"], "description": "Recurrence schedule"},
+                "time_estimate": {
+                    "type": "string",
+                    "description": "Time estimate (e.g. '2h', '30m')",
+                },
+                "priority": {
+                    "type": "string",
+                    "enum": ["high", "medium", "low"],
+                    "description": "Task priority level",
+                },
+                "recurrence_rule": {
+                    "type": "string",
+                    "enum": ["daily", "weekly", "biweekly", "monthly", "quarterly", "yearly"],
+                    "description": "Recurrence schedule",
+                },
                 "recurrence_end_date": {"type": "string", "description": "End date for recurrence"},
             },
         },
@@ -405,7 +451,11 @@ REALISTIC_MCP_TOOLS = [
                 "id": {"type": "integer", "description": "Task ID"},
                 "title": {"type": "string", "description": "New task title"},
                 "description": {"type": "string", "description": "New task description"},
-                "recurrence_rule": {"type": "string", "enum": ["daily", "weekly", "biweekly", "monthly", "quarterly", "yearly"], "description": "Recurrence schedule"},
+                "recurrence_rule": {
+                    "type": "string",
+                    "enum": ["daily", "weekly", "biweekly", "monthly", "quarterly", "yearly"],
+                    "description": "Recurrence schedule",
+                },
                 "recurrence_end_date": {"type": "string", "description": "End date for recurrence"},
             },
         },
@@ -429,7 +479,10 @@ REALISTIC_MCP_TOOLS = [
             "required": ["id"],
             "properties": {
                 "id": {"type": "integer", "description": "Task ID"},
-                "delete_worktree": {"type": "boolean", "description": "Also delete the git worktree if one exists"},
+                "delete_worktree": {
+                    "type": "boolean",
+                    "description": "Also delete the git worktree if one exists",
+                },
             },
         },
     },
@@ -441,7 +494,11 @@ REALISTIC_MCP_TOOLS = [
             "required": ["id", "status"],
             "properties": {
                 "id": {"type": "integer", "description": "Task ID"},
-                "status": {"type": "string", "enum": ["TO_DO", "IN_PROGRESS", "IN_REVIEW", "DONE", "CANCELED"], "description": "New status"},
+                "status": {
+                    "type": "string",
+                    "enum": ["TO_DO", "IN_PROGRESS", "IN_REVIEW", "DONE", "CANCELED"],
+                    "description": "New status",
+                },
             },
         },
     },
@@ -477,7 +534,10 @@ REALISTIC_MCP_TOOLS = [
             "required": ["id"],
             "properties": {
                 "id": {"type": "integer", "description": "Task ID"},
-                "due_date": {"type": "string", "description": "Due date in ISO 8601 format, or null to clear"},
+                "due_date": {
+                    "type": "string",
+                    "description": "Due date in ISO 8601 format, or null to clear",
+                },
             },
         },
     },
@@ -502,7 +562,10 @@ REALISTIC_MCP_TOOLS = [
             "required": ["task_id", "depends_on_id"],
             "properties": {
                 "task_id": {"type": "integer", "description": "Task that depends on another"},
-                "depends_on_id": {"type": "integer", "description": "Task that must be completed first"},
+                "depends_on_id": {
+                    "type": "integer",
+                    "description": "Task that must be completed first",
+                },
             },
         },
     },
@@ -512,7 +575,10 @@ REALISTIC_MCP_TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "project_id": {"type": "integer", "description": "Filter graph to a specific project"},
+                "project_id": {
+                    "type": "integer",
+                    "description": "Filter graph to a specific project",
+                },
             },
         },
     },
@@ -536,7 +602,11 @@ REALISTIC_MCP_TOOLS = [
             "type": "object",
             "properties": {
                 "search": {"type": "string", "description": "Search text to filter projects"},
-                "status": {"type": "string", "enum": ["active", "archived"], "description": "Filter by project status"},
+                "status": {
+                    "type": "string",
+                    "enum": ["active", "archived"],
+                    "description": "Filter by project status",
+                },
             },
         },
     },
@@ -550,7 +620,10 @@ REALISTIC_MCP_TOOLS = [
                 "name": {"type": "string", "description": "Project name"},
                 "description": {"type": "string", "description": "Project description"},
                 "color": {"type": "string", "description": "Project color (hex code)"},
-                "repository_id": {"type": "integer", "description": "Link a repository to the project"},
+                "repository_id": {
+                    "type": "integer",
+                    "description": "Link a repository to the project",
+                },
             },
         },
     },
@@ -565,7 +638,11 @@ REALISTIC_MCP_TOOLS = [
                 "name": {"type": "string", "description": "New project name"},
                 "description": {"type": "string", "description": "New description"},
                 "color": {"type": "string", "description": "New color"},
-                "status": {"type": "string", "enum": ["active", "archived"], "description": "Project status"},
+                "status": {
+                    "type": "string",
+                    "enum": ["active", "archived"],
+                    "description": "Project status",
+                },
             },
         },
     },
@@ -575,7 +652,10 @@ REALISTIC_MCP_TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "orphans_only": {"type": "boolean", "description": "Only show repositories not linked to a project"},
+                "orphans_only": {
+                    "type": "boolean",
+                    "description": "Only show repositories not linked to a project",
+                },
                 "project_id": {"type": "integer", "description": "Filter by linked project"},
             },
         },
@@ -589,7 +669,10 @@ REALISTIC_MCP_TOOLS = [
             "properties": {
                 "path": {"type": "string", "description": "Local path to git repository"},
                 "name": {"type": "string", "description": "Display name for the repository"},
-                "is_template": {"type": "boolean", "description": "Mark as a Copier template repository"},
+                "is_template": {
+                    "type": "boolean",
+                    "description": "Mark as a Copier template repository",
+                },
             },
         },
     },
@@ -602,7 +685,10 @@ REALISTIC_MCP_TOOLS = [
             "properties": {
                 "command": {"type": "string", "description": "Command to execute"},
                 "session_id": {"type": "string", "description": "Session ID for persistent state"},
-                "working_directory": {"type": "string", "description": "Working directory for the command"},
+                "working_directory": {
+                    "type": "string",
+                    "description": "Working directory for the command",
+                },
                 "timeout": {"type": "integer", "description": "Command timeout in seconds"},
                 "env": {"type": "object", "description": "Additional environment variables"},
             },
@@ -648,7 +734,10 @@ REALISTIC_MCP_TOOLS = [
                 "app_id": {"type": "string", "description": "Application ID"},
                 "branch": {"type": "string", "description": "Git branch to deploy"},
                 "force": {"type": "boolean", "description": "Force deployment even if checks fail"},
-                "env_overrides": {"type": "object", "description": "Environment variable overrides for this deployment"},
+                "env_overrides": {
+                    "type": "object",
+                    "description": "Environment variable overrides for this deployment",
+                },
             },
         },
     },
@@ -660,7 +749,11 @@ REALISTIC_MCP_TOOLS = [
             "required": ["query"],
             "properties": {
                 "query": {"type": "string", "description": "Search query"},
-                "types": {"type": "array", "items": {"type": "string", "enum": ["task", "project", "repository", "note"]}, "description": "Entity types to search"},
+                "types": {
+                    "type": "array",
+                    "items": {"type": "string", "enum": ["task", "project", "repository", "note"]},
+                    "description": "Entity types to search",
+                },
                 "limit": {"type": "integer", "description": "Maximum results to return"},
             },
         },
@@ -673,7 +766,11 @@ REALISTIC_MCP_TOOLS = [
             "required": ["content"],
             "properties": {
                 "content": {"type": "string", "description": "Memory content to store"},
-                "tags": {"type": "array", "items": {"type": "string"}, "description": "Tags for categorization"},
+                "tags": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Tags for categorization",
+                },
                 "category": {"type": "string", "description": "Memory category"},
             },
         },
@@ -700,7 +797,11 @@ REALISTIC_MCP_TOOLS = [
             "properties": {
                 "title": {"type": "string", "description": "Notification title"},
                 "message": {"type": "string", "description": "Notification body"},
-                "priority": {"type": "string", "enum": ["low", "normal", "high", "urgent"], "description": "Notification priority"},
+                "priority": {
+                    "type": "string",
+                    "enum": ["low", "normal", "high", "urgent"],
+                    "description": "Notification priority",
+                },
             },
         },
     },
@@ -711,7 +812,10 @@ REALISTIC_MCP_TOOLS = [
             "type": "object",
             "properties": {
                 "name": {"type": "string", "description": "Backup name"},
-                "include_attachments": {"type": "boolean", "description": "Include file attachments in backup"},
+                "include_attachments": {
+                    "type": "boolean",
+                    "description": "Include file attachments in backup",
+                },
             },
         },
     },
@@ -721,7 +825,11 @@ REALISTIC_MCP_TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "status": {"type": "string", "enum": ["active", "disabled", "all"], "description": "Filter by job status"},
+                "status": {
+                    "type": "string",
+                    "enum": ["active", "disabled", "all"],
+                    "description": "Filter by job status",
+                },
             },
         },
     },
@@ -738,7 +846,10 @@ REALISTIC_MCP_TOOLS = [
                 "description": {"type": "string", "description": "Job description"},
                 "enabled": {"type": "boolean", "description": "Whether job is enabled"},
                 "timeout": {"type": "integer", "description": "Job timeout in seconds"},
-                "notify_on_failure": {"type": "boolean", "description": "Send notification on failure"},
+                "notify_on_failure": {
+                    "type": "boolean",
+                    "description": "Send notification on failure",
+                },
             },
         },
     },
@@ -1100,8 +1211,22 @@ GRAPHQL_SCHEMA = {
 }
 
 _USERS = {
-    "1": {"id": "1", "name": "Alice", "email": "alice@example.com", "age": 30, "status": "ACTIVE", "address": {"city": "Portland", "country": "US"}},
-    "2": {"id": "2", "name": "Bob", "email": "bob@example.com", "age": 25, "status": "INACTIVE", "address": {"city": "London", "country": "UK"}},
+    "1": {
+        "id": "1",
+        "name": "Alice",
+        "email": "alice@example.com",
+        "age": 30,
+        "status": "ACTIVE",
+        "address": {"city": "Portland", "country": "US"},
+    },
+    "2": {
+        "id": "2",
+        "name": "Bob",
+        "email": "bob@example.com",
+        "age": 25,
+        "status": "INACTIVE",
+        "address": {"city": "London", "country": "UK"},
+    },
 }
 _NEXT_USER_ID = 3
 
@@ -1109,7 +1234,7 @@ _NEXT_USER_ID = 3
 def _extract_field_name(query: str) -> str | None:
     """Extract the top-level field name from a GraphQL query/mutation body."""
     # Match the first word after the operation-level opening brace
-    m = re.search(r'\{\s*(\w+)', query)
+    m = re.search(r"\{\s*(\w+)", query)
     return m.group(1) if m else None
 
 
@@ -1125,20 +1250,20 @@ def _select_fields(obj, query: str):
         return obj
 
     # Find the selection set for this field
-    pattern = re.escape(field_name) + r'[^{]*\{([^}]+)\}'
+    pattern = re.escape(field_name) + r"[^{]*\{([^}]+)\}"
     m = re.search(pattern, query)
     if not m:
         # Try nested braces (depth 2)
-        pattern2 = re.escape(field_name) + r'[^{]*\{([^}]*\{[^}]*\}[^}]*)\}'
+        pattern2 = re.escape(field_name) + r"[^{]*\{([^}]*\{[^}]*\}[^}]*)\}"
         m = re.search(pattern2, query)
     if not m:
         return obj
 
     selection_text = m.group(1)
     # Extract simple field names (not nested objects)
-    selected = re.findall(r'\b(\w+)\b', selection_text)
+    selected = re.findall(r"\b(\w+)\b", selection_text)
     # Also find nested selections like "address { city country }"
-    nested = re.findall(r'(\w+)\s*\{([^}]+)\}', selection_text)
+    nested = re.findall(r"(\w+)\s*\{([^}]+)\}", selection_text)
     nested_names = {n[0] for n in nested}
 
     result = {}
@@ -1148,7 +1273,7 @@ def _select_fields(obj, query: str):
     for name, inner in nested:
         if name in obj:
             if isinstance(obj[name], dict):
-                inner_fields = re.findall(r'\b(\w+)\b', inner)
+                inner_fields = re.findall(r"\b(\w+)\b", inner)
                 result[name] = {k: v for k, v in obj[name].items() if k in inner_fields}
             else:
                 result[name] = obj[name]
@@ -1240,10 +1365,26 @@ def graphql_server():
     """Start a local GraphQL HTTP server for the test session."""
     global _NEXT_USER_ID
     _USERS.clear()
-    _USERS.update({
-        "1": {"id": "1", "name": "Alice", "email": "alice@example.com", "age": 30, "status": "ACTIVE", "address": {"city": "Portland", "country": "US"}},
-        "2": {"id": "2", "name": "Bob", "email": "bob@example.com", "age": 25, "status": "INACTIVE", "address": {"city": "London", "country": "UK"}},
-    })
+    _USERS.update(
+        {
+            "1": {
+                "id": "1",
+                "name": "Alice",
+                "email": "alice@example.com",
+                "age": 30,
+                "status": "ACTIVE",
+                "address": {"city": "Portland", "country": "US"},
+            },
+            "2": {
+                "id": "2",
+                "name": "Bob",
+                "email": "bob@example.com",
+                "age": 25,
+                "status": "INACTIVE",
+                "address": {"city": "London", "country": "UK"},
+            },
+        }
+    )
     _NEXT_USER_ID = 3
 
     server = HTTPServer(("127.0.0.1", 0), GraphQLHandler)

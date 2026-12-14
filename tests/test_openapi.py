@@ -29,9 +29,7 @@ class TestLoadSpec:
         assert "/pets" in spec["paths"]
 
     def test_load_from_url(self, petstore_server):
-        spec = load_openapi_spec(
-            f"{petstore_server}/openapi.json", [], None, 3600, False
-        )
+        spec = load_openapi_spec(f"{petstore_server}/openapi.json", [], None, 3600, False)
         assert "paths" in spec
 
     def test_load_from_url_cached(self, petstore_server):
@@ -71,9 +69,7 @@ class TestBuildArgparse:
 
         pre = argparse.ArgumentParser(add_help=False)
         parser = build_argparse(cmds, pre)
-        args = parser.parse_args(
-            ["list-pets", "--limit", "10", "--status", "available"]
-        )
+        args = parser.parse_args(["list-pets", "--limit", "10", "--status", "available"])
         assert args.limit == 10
         assert args.status == "available"
 
@@ -214,9 +210,7 @@ class TestExecuteOpenAPI:
         assert "invalid JSON" in r.stderr
 
     def test_update_pet(self, petstore_server):
-        r = self._run(
-            petstore_server, "update-pet", "--pet-id", "1", "--name", "FidoUpdated"
-        )
+        r = self._run(petstore_server, "update-pet", "--pet-id", "1", "--name", "FidoUpdated")
         assert r.returncode == 0
         data = json.loads(r.stdout)
         assert data["name"] == "FidoUpdated"
@@ -269,6 +263,7 @@ class TestExecuteOpenAPI:
 # ---------------------------------------------------------------------------
 # Multipart / file upload tests
 # ---------------------------------------------------------------------------
+
 
 def _multipart_spec(*, include_json=False):
     """Build a minimal OpenAPI spec with a multipart upload endpoint."""
